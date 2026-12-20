@@ -1,9 +1,7 @@
 pre-commit:
-  parallel: true
-  commands:
-    lint:
-      run: npm run lint
-    types:
-      run: npm run validate
-    test:
-      run: npm test
+  parallel: false
+  jobs:
+    - run: pnpm run format
+    - run: pnpm run lint
+    - run: pnpm test
+    - run: git update-index --again

@@ -11,11 +11,11 @@ permissions:
 
 env:
   # Setting an environment variable with the value of a configuration variable
-  PUBLISH_BRANCH: "refs/heads/main"
-  PACKAGE_NAME: "unknown"
-  PACKAGE_VERSION: "unknown"
+  PUBLISH_BRANCH: 'refs/heads/main'
+  PACKAGE_NAME: 'unknown'
+  PACKAGE_VERSION: 'unknown'
   PACKAGE_MANAGER: 'npm'
-  NPM_VERSION: "unknown"
+  NPM_VERSION: 'unknown'
   HAVE_COVERAGE_SCRIPT: false
   HAVE_VALIDATE_SCRIPT: false
   HAVE_LINT_SCRIPT: false
@@ -34,7 +34,6 @@ jobs:
           node-version: 'lts/*'
           registry-url: 'https://registry.npmjs.org'
 
-
       - name: Install dependencies
         run: ${{ env.PACKAGE_MANAGER }} install
 
@@ -50,7 +49,7 @@ jobs:
         if: env.HAVE_LINT_SCRIPT == 'true'
         run: ${{ env.PACKAGE_MANAGER }} run lint
 
-      - name: Run code coverage 
+      - name: Run code coverage
         if: env.HAVE_COVERAGE_SCRIPT == 'true'
         run: ${{ env.PACKAGE_MANAGER }} run coverage
 
